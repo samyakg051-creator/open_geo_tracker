@@ -1,0 +1,353 @@
+/* ─── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* ─── CSS Variables ─────────────────────────────────────────────────────────── */
+:root {
+    --bg: #0d1117;
+    --panel: rgba(13, 17, 23, 0.88);
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --accent-red: #ff4444;
+    --accent-cyan: #00e5ff;
+    --accent-muted: #8b949e;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --radius: 12px;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+/* ─── Layout shell ──────────────────────────────────────────────────────────── */
+.app-shell {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.map-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ─── Top bar ────────────────────────────────────────────────────────────────── */
+.top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    background: var(--panel);
+    backdrop-filter: blur(16px) saturate(2);
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 1.4rem;
+}
+
+.logo-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #e6edf3, #58a6ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ─── Status badge ──────────────────────────────────────────────────────────── */
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-connected {
+    background: rgba(0, 200, 80, 0.12);
+    border-color: rgba(0, 200, 80, 0.3);
+    color: #22c55e;
+}
+
+.status-connected .status-dot {
+    background: #22c55e;
+    box-shadow: 0 0 6px #22c55e;
+    animation: pulse-green 2s infinite;
+}
+
+.status-disconnected {
+    background: rgba(255, 68, 68, 0.12);
+    border-color: rgba(255, 68, 68, 0.3);
+    color: #ff6666;
+}
+
+.status-disconnected .status-dot {
+    background: #ff6666;
+}
+
+@keyframes pulse-green {
+
+    0%,
+    100% {
+        box-shadow: 0 0 6px #22c55e;
+    }
+
+    50% {
+        box-shadow: 0 0 14px #22c55e, 0 0 24px rgba(34, 197, 94, 0.4);
+    }
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────────────────── */
+.sidebar {
+    position: absolute;
+    top: 66px;
+    left: 16px;
+    bottom: 32px;
+    width: 240px;
+    z-index: 10;
+    background: var(--panel);
+    backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.sidebar-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+/* ─── Stat cards ─────────────────────────────────────────────────────────────── */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.aircraft-card {
+    background: rgba(255, 68, 68, 0.07);
+    border-color: rgba(255, 68, 68, 0.2);
+}
+
+.vehicle-card {
+    background: rgba(0, 229, 255, 0.07);
+    border-color: rgba(0, 229, 255, 0.2);
+}
+
+.neutral-card {
+    background: rgba(88, 166, 255, 0.07);
+    border-color: rgba(88, 166, 255, 0.2);
+}
+
+.stat-icon {
+    font-size: 1.4rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.aircraft-card .stat-value {
+    color: #ff6666;
+}
+
+.vehicle-card .stat-value {
+    color: #00e5ff;
+}
+
+.neutral-card .stat-value {
+    color: #58a6ff;
+}
+
+.stat-label {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+/* ─── Update time ────────────────────────────────────────────────────────────── */
+.update-time {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--panel-border);
+}
+
+.update-label {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.update-value {
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ─── Legend ─────────────────────────────────────────────────────────────────── */
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.aircraft-dot {
+    background: #ff4444;
+    box-shadow: 0 0 6px #ff4444;
+}
+
+.vehicle-dot {
+    background: #00e5ff;
+    box-shadow: 0 0 6px #00e5ff;
+}
+
+/* ─── Popups ─────────────────────────────────────────────────────────────────── */
+.maplibregl-popup-content {
+    background: rgba(13, 17, 23, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 10px !important;
+    padding: 0 !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7) !important;
+    color: var(--text-primary) !important;
+    font-family: "Inter", sans-serif !important;
+    backdrop-filter: blur(12px);
+}
+
+.maplibregl-popup-tip {
+    border-top-color: rgba(13, 17, 23, 0.95) !important;
+}
+
+.maplibregl-popup-close-button {
+    color: var(--text-secondary) !important;
+    font-size: 1.1rem !important;
+    padding: 6px 10px !important;
+}
+
+.popup-inner {
+    padding: 14px;
+}
+
+.popup-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.aircraft-badge {
+    background: rgba(255, 68, 68, 0.15);
+    color: #ff6666;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+.vehicle-badge {
+    background: rgba(0, 229, 255, 0.15);
+    color: #00e5ff;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+.popup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+.popup-table th {
+    text-align: left;
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 3px 8px 3px 0;
+    white-space: nowrap;
+}
+
+.popup-table td {
+    text-align: right;
+    color: var(--text-primary);
+    font-weight: 600;
+    padding: 3px 0;
+}
