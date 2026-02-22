@@ -30,5 +30,6 @@ frontend/.vite/
 .DS_Store
 Thumbs.db
 
-# Superpowers clone (installed separately)
+# Superpowers clone + skills (installed separately)
 superpowers/
+.agent/
